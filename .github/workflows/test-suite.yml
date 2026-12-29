@@ -1,11 +1,10 @@
 name: Test Suite
 
 on: push
-
 jobs:
   tests:
     name: Python ${{ matrix.python-version }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     services:
       pypi_wayback:
         image: ghcr.io/waleko/pypi-wayback
@@ -34,5 +33,5 @@ jobs:
       run: scripts/coverage
 
 env:
-  PIP_INDEX_URL: http://localhost:8629/2024-01-16
-  UV_INDEX_URL: http://localhost:8629/2024-01-16
+  PIP_INDEX_URL: http://localhost:8629/2024-01-12
+  UV_INDEX_URL: http://localhost:8629/2024-01-12
