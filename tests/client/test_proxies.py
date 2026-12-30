@@ -155,22 +155,20 @@ def test_transport_for_request(url, proxies, expected):
 
 
 @pytest.mark.anyio
-@pytest.mark.network
-async def test_async_proxy_close():
+async def test_async_proxy_close(server):
     try:
         with pytest.warns(DeprecationWarning):
             client = httpx.AsyncClient(proxies={"https://": PROXY_URL})
-        await client.get("http://example.com")
+        await client.get(server.url)
     finally:
         await client.aclose()
 
 
-@pytest.mark.network
-def test_sync_proxy_close():
+def test_sync_proxy_close(server):
     try:
         with pytest.warns(DeprecationWarning):
             client = httpx.Client(proxies={"https://": PROXY_URL})
-        client.get("http://example.com")
+        client.get(server.url)
     finally:
         client.close()
 
